@@ -1,0 +1,26 @@
+[build]
+  # There is no asset compilation step; echo keeps the build step fast.
+  command = "echo \"Patient Manager build complete\""
+  publish = "."
+
+[dev]
+  # `netlify dev` will spin up PHP's built-in server so you can preview locally.
+  command   = "php -S localhost:8888 -t ."
+  port      = 8888
+  targetPort = 8888
+  publish   = "."
+
+[context.production.environment]
+  PHP_VERSION = "8.1"
+
+[[plugins]]
+  # Requires enabling the experimental PHP runtime plugin from
+  # https://github.com/netlify-templates/netlify-php
+  package = "@netlify/plugin-php"
+
+[[redirects]]
+  # Ensure all routes are handled by index.php so PHP can process them.
+  from = "/*"
+  to = "/index.php"
+  status = 200
+
